@@ -1,5 +1,5 @@
 # Security
 
-Please report vulnerabilities via GitHub Issues on this repository. There is no dedicated security contact — this is a small standalone kit.
+Please report vulnerabilities privately via [GitHub Security Advisories](https://github.com/natuomi/claude-code-ticket-kit/security/advisories/new) rather than opening a public Issue.
 
 The hooks in this repository perform read-only operations on the local filesystem and never send data over the network.

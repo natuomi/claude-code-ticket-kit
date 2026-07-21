@@ -69,7 +69,7 @@ BANNED_PREFIXES = frozenset(
 ALLOWED_GENERIC = frozenset({"ORG", "DEV", "RES", "MKT", "SAL"})
 
 ARCHIVE_DIRNAME = ".archive"
-STDIN_TIMEOUT_SECONDS = 3.0
+# stdin is trusted (Claude Code pipes a small JSON payload), so no read timeout.
 
 
 # ---------------------------------------------------------------------------
@@ -129,7 +129,7 @@ def _collect_subdir_bundle_tickets(tickets_dir: Path) -> list[tuple[str, Path]]:
     """Look one level down into subdirs shaped like `{PREFIX}-{N}/` and pick up
     only the sibling `{PREFIX}-{N}_*.md` file inside.
 
-    Non-matching folders (`secretary`, `artifacts`, `HELLO-1-workspace`, ...)
+    Non-matching folders (`notes`, `artifacts`, `HELLO-1-workspace`, ...)
     are skipped.
     """
     results: list[tuple[str, Path]] = []
