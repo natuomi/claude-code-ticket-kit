@@ -1,0 +1,28 @@
+{
+  "//": "Copy the relevant parts of this into your workspace .claude/settings.json.",
+  "//1": "Both hooks resolve tickets under $CLAUDE_PROJECT_DIR/pm/tickets. Claude Code sets this env var automatically.",
+  "//2": "If Python is not on PATH as 'python3', change 'command' to the interpreter you use.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/ticket_context_injector.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/ticket_write_guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

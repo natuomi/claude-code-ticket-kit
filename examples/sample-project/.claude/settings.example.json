@@ -1,0 +1,27 @@
+{
+  "//": "Rename to settings.json inside the sample workspace to activate the hooks.",
+  "//1": "The paths assume you run 'claude' from the sample-project directory, so ../../ points at the kit root.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../hooks/ticket_context_injector.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../hooks/ticket_write_guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}
